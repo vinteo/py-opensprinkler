@@ -517,9 +517,7 @@ class Program(object):
             )
 
         if repeat_count > MAX_REPEAT_COUNT:
-            raise ValueError(
-                f"Maximum repeat_count is {MAX_REPEAT_COUNT}"
-            )
+            raise ValueError(f"Maximum repeat_count is {MAX_REPEAT_COUNT}")
 
         dlist = self._get_program_data().copy()
         dlist[3][1] = repeat_count
