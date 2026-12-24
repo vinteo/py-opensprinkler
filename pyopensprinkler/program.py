@@ -4,6 +4,7 @@ import json
 import logging
 
 from pyopensprinkler.const import (
+    MAX_REPEAT_COUNT,
     SCHEDULE_START_TIME_FIXED,
     SCHEDULE_START_TIME_FIXED_CODE,
     SCHEDULE_START_TIME_OFFSET_DISABLED,
@@ -514,6 +515,9 @@ class Program(object):
             raise RuntimeError(
                 "Cannot update repeat count when start time type is 'fixed'"
             )
+
+        if repeat_count > MAX_REPEAT_COUNT:
+            raise ValueError(f"Maximum repeat_count is {MAX_REPEAT_COUNT}")
 
         dlist = self._get_program_data().copy()
         dlist[3][1] = repeat_count
